@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cat Coffee TP.HCM – Cửa hàng thực hành bán cà phê hạt rang mộc và thẻ dịch vụ chơi với mèo tại Sài Gòn, giao hàng thanh toán COD.">
+  <title>Cat Coffee TP.HCM – Cà Phê Hạt &amp; Dịch Vụ Chơi Với Mèo</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%90%B1%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Khối cố định trên cùng: Thông báo thực hành luôn hiển thị + Đầu trang -->
+  <div class="sticky-top-wrapper">
+    <div class="practice-notice" role="status" aria-live="polite">
+      ⚠️ <strong>Website thực hành – không bán hàng thật</strong> • Dự án học tập giao diện thương mại điện tử
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand-logo">
+          <span class="brand-icon" aria-hidden="true">🐱☕</span>
+          <span class="brand-text">
+            <span class="brand-name">Cat Coffee</span>
+            <span class="brand-sub">Cà phê hạt &amp; Trạm mèo TP.HCM</span>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="Menu chính">
+          <a href="#san-pham" class="nav-link">Sản phẩm</a>
+          <a href="#chinh-sach" class="nav-link">Chính sách</a>
+          <a href="#lien-he" class="nav-link">Liên hệ</a>
+        </nav>
+
+        <a href="#gio-hang" class="cart-header-btn" id="header-cart-btn">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-btn-label">Giỏ hàng</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- Banner khuyến mãi -->
+    <section class="hero-banner">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-practice-pill">🐾 Website thực hành – không bán hàng thật</div>
+          <h1 class="hero-title">Thơm lừng hạt rang mới,<br>ấm áp chiều ôm Boss tại Sài Gòn!</h1>
+          <p class="hero-desc">
+            Đặt cà phê hạt rang mộc nguyên chất và thẻ voucher vui chơi cùng hơn 25 bé mèo đáng yêu tại TP.HCM.
+            Kiểm tra hàng thoải mái rồi mới thanh toán khi nhận hàng (COD).
+          </p>
+          <div class="promo-highlight">
+            <span class="promo-emoji" aria-hidden="true">🎁</span>
+            <div>
+              <strong>Ưu đãi đặc biệt: Miễn phí giao hàng cho đơn từ 300.000đ!</strong>
+              <p>Đơn dưới 300.000đ phí giao đồng giá chỉ 25.000đ toàn TP.HCM.</p>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <a href="#san-pham" class="btn btn-primary">Khám phá 8 món ngay</a>
+            <a href="#gio-hang" class="btn btn-outline">Xem giỏ hàng (<span id="hero-cart-count">0</span>)</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-card visual-card-main">
+            <div class="visual-emojis">🐈 ☕ 🫘</div>
+            <p class="visual-caption">100% Hạt Rang Mộc &amp; Boss Thân Thiện</p>
+            <div class="visual-tags">
+              <span>🚚 Giao nhanh 2–4h</span>
+              <span>💵 Nhận hàng trả tiền (COD)</span>
+              <span>🔄 Đổi trả 7 ngày</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục sản phẩm -->
+    <section id="san-pham" class="section products-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Thực đơn nhà Mèo</span>
+            <h2 class="section-title">Sản phẩm &amp; Dịch vụ nổi bật</h2>
+          </div>
+
+          <!-- Bộ lọc theo nhóm -->
+          <div class="filter-group" role="group" aria-label="Bộ lọc nhóm sản phẩm">
+            <button type="button" class="filter-btn active" data-filter="all">
+              Tất cả (8)
+            </button>
+            <button type="button" class="filter-btn" data-filter="ca-phe-hat">
+              🫘 Cà phê hạt (4)
+            </button>
+            <button type="button" class="filter-btn" data-filter="choi-voi-meo">
+              🐾 Dịch vụ chơi với mèo (4)
+            </button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="product-grid">
+          <!-- Danh sách 8 sản phẩm được render từ products.js và script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Khu vực Giỏ hàng & Đặt hàng COD -->
+    <section id="gio-hang" class="section checkout-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Thanh toán an tâm khi nhận hàng</span>
+            <h2 class="section-title">Giỏ hàng &amp; Đặt hàng</h2>
+          </div>
+        </div>
+
+        <div class="checkout-layout">
+          <!-- Cột trái: Danh sách giỏ hàng -->
+          <div class="cart-panel card-box">
+            <div class="panel-header">
+              <h3>🛒 Giỏ hàng của bạn (<span id="cart-items-total-qty">0</span> món)</h3>
+              <button type="button" id="clear-cart-btn" class="text-danger-btn" hidden>
+                Xóa tất cả
+              </button>
+            </div>
+
+            <!-- Thanh tiến độ miễn phí giao hàng -->
+            <div id="freeship-banner" class="freeship-banner">
+              <p id="freeship-text">Mua từ <strong>300.000đ</strong> để được <strong>Miễn phí giao hàng (0đ)</strong>!</p>
+              <div class="freeship-bar-bg">
+                <div id="freeship-bar-fill" class="freeship-bar-fill" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Trạng thái giỏ trống -->
+            <div id="empty-cart-state" class="empty-cart">
+              <div class="empty-emoji" aria-hidden="true">🐱📦</div>
+              <p class="empty-title">Giỏ hàng đang trống</p>
+              <p class="empty-desc">Bạn hãy chọn thêm cà phê hạt hoặc vé chơi với mèo ở phía trên nhé!</p>
+              <a href="#san-pham" class="btn btn-outline btn-sm">Quay lại chọn món</a>
+            </div>
+
+            <!-- Danh sách món trong giỏ -->
+            <ul id="cart-list" class="cart-list" aria-label="Danh sách sản phẩm trong giỏ"></ul>
+
+            <!-- Bảng tính tiền -->
+            <div id="cart-summary" class="cart-summary">
+              <div class="summary-row">
+                <span>Tạm tính:</span>
+                <strong id="subtotal-amount">0đ</strong>
+              </div>
+              <div class="summary-row">
+                <span>Phí giao hàng <small>(miễn phí từ 300.000đ)</small>:</span>
+                <strong id="shipping-amount">0đ</strong>
+              </div>
+              <div class="summary-row summary-total">
+                <span>Tổng thanh toán:</span>
+                <strong id="total-amount" class="total-highlight">0đ</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cột phải: Form Đặt hàng -->
+          <div class="order-panel card-box">
+            <div class="panel-header">
+              <h3>📋 Thông tin giao hàng</h3>
+            </div>
+
+            <form id="order-form" novalidate>
+              <div class="form-group">
+                <label for="customer-name">Họ tên người nhận <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  name="customerName"
+                  placeholder="Ví dụ: Nguyễn Minh Thảo"
+                  autocomplete="name"
+                  required
+                >
+                <span class="field-error" id="error-name"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="customer-phone">Số điện thoại <span class="required">*</span></label>
+                <input
+                  type="tel"
+                  id="customer-phone"
+                  name="customerPhone"
+                  placeholder="Ví dụ: 0901234567"
+                  autocomplete="tel"
+                  required
+                >
+                <span class="field-error" id="error-phone"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="customer-address">Địa chỉ giao hàng <span class="required">*</span></label>
+                <textarea
+                  id="customer-address"
+                  name="customerAddress"
+                  rows="2"
+                  placeholder="Số nhà, tên đường, phường/xã, quận/huyện, TP.HCM..."
+                  autocomplete="street-address"
+                  required
+                ></textarea>
+                <span class="field-error" id="error-address"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="customer-note">Ghi chú đơn hàng <span class="optional">(Tùy chọn)</span></label>
+                <textarea
+                  id="customer-note"
+                  name="customerNote"
+                  rows="2"
+                  placeholder="Ví dụ: Giao giờ hành chính, nhờ quán xay sẵn cỡ pha phin..."
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <span class="label-heading">Phương thức thanh toán</span>
+                <label class="cod-option" for="payment-cod">
+                  <input type="radio" id="payment-cod" name="paymentMethod" value="COD" checked>
+                  <span class="cod-badge" aria-hidden="true">💵</span>
+                  <span class="cod-text">
+                    <strong>Thanh toán khi nhận hàng (COD)</strong>
+                    <small>Chỉ thu tiền mặt khi giao hàng tận tay – không thanh toán online, không thu thông tin thẻ.</small>
+                  </span>
+                </label>
+              </div>
+
+              <div class="form-group consent-group">
+                <label class="checkbox-label" for="customer-consent">
+                  <input type="checkbox" id="customer-consent" name="customerConsent" required>
+                  <span>Tôi đồng ý cho cửa hàng dùng thông tin này để giao hàng <span class="required">*</span></span>
+                </label>
+                <span class="field-error" id="error-consent"></span>
+              </div>
+
+              <div id="form-general-error" class="form-alert" role="alert" hidden></div>
+
+              <button type="submit" id="submit-order-btn" class="btn btn-primary btn-block btn-lg">
+                Đặt hàng ngay (COD) • <span id="submit-btn-total">0đ</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chính sách cửa hàng -->
+    <section id="chinh-sach" class="section policy-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Mua sắm minh bạch, yên tâm tuyệt đối</span>
+            <h2 class="section-title">Chính sách tại Cat Coffee</h2>
+          </div>
+        </div>
+
+        <div class="policy-grid">
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">🚚</div>
+            <h3>Chính sách giao hàng</h3>
+            <ul>
+              <li>Phí giao hàng đồng giá <strong>25.000đ</strong> cho mọi đơn dưới 300.000đ.</li>
+              <li><strong>Miễn phí giao hàng (0đ)</strong> tự động cho đơn hàng từ <strong>300.000đ</strong> trở lên.</li>
+              <li>Nội thành TP.HCM giao nhanh trong 2–4 giờ; các khu vực khác từ 2–3 ngày làm việc.</li>
+              <li>Khách hàng được đồng kiểm gói hàng trước khi thanh toán tiền mặt (COD).</li>
+            </ul>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">🔄</div>
+            <h3>Đổi trả trong 7 ngày</h3>
+            <ul>
+              <li>Hỗ trợ <strong>đổi mới 1–1 hoặc hoàn tiền 100% trong vòng 7 ngày</strong> kể từ ngày nhận hàng.</li>
+              <li>Áp dụng khi túi cà phê bị rách bao bì, hở van một chiều, giao sai mùi vị hoặc thẻ voucher bị lỗi in ấn.</li>
+              <li>Cửa hàng chịu hoàn toàn chi phí vận chuyển hai chiều nếu phát sinh lỗi từ phía Cat Coffee.</li>
+            </ul>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">🛡️</div>
+            <h3>Cam kết bảo mật &amp; chất lượng</h3>
+            <ul>
+              <li>Cà phê rang mộc 100%, không tẩm bơ hay hương liệu hóa học; các bé mèo tại quán đều được tiêm phòng đầy đủ.</li>
+              <li>Thông tin Họ tên, SĐT, Địa chỉ chỉ dùng duy nhất cho việc liên hệ giao đơn hàng của bạn.</li>
+              <li>Không yêu cầu chuyển khoản trước, không thu thập bất kỳ dữ liệu thẻ ngân hàng nào.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chân trang & Thông tin liên hệ -->
+  <footer id="lien-he" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <div class="footer-brand">🐱☕ Cat Coffee TP.HCM</div>
+        <p class="footer-desc">
+          Không gian cà phê hạt rang mộc nguyên chất kết hợp trạm dừng chân chữa lành cùng những chú mèo dễ thương giữa lòng Sài Gòn.
+        </p>
+        <p class="footer-practice-tag">⚠️ Website thực hành – không bán hàng thật</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Thông tin liên hệ</h4>
+        <ul class="contact-list">
+          <li>📍 <strong>Địa chỉ:</strong> 128 Nguyễn Đình Chiểu, Phường Võ Thị Sáu, Quận 3, TP.HCM</li>
+          <li>📞 <strong>Điện thoại / Zalo hỗ trợ:</strong> 0909 888 128 (08:00 – 21:30)</li>
+          <li>✉️ <strong>Email:</strong> xin-chao@catcoffee-thuchanh.vn</li>
+          <li>🕒 <strong>Giờ mở cửa phòng mèo:</strong> 08:30 – 21:30 tất cả các ngày trong tuần</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Liên kết nhanh</h4>
+        <ul class="footer-links">
+          <li><a href="#san-pham">Danh mục cà phê &amp; vé mèo</a></li>
+          <li><a href="#gio-hang">Giỏ hàng &amp; Đặt hàng COD</a></li>
+          <li><a href="#chinh-sach">Chính sách giao hàng &amp; Đổi trả 7 ngày</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        © 2026 Cat Coffee TP.HCM • Website thực hành – không bán hàng thật.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Thanh giỏ hàng nổi trên điện thoại khi có món -->
+  <div id="mobile-cart-bar" class="mobile-cart-bar" hidden>
+    <div class="mobile-cart-info">
+      <span class="mobile-cart-qty">🛒 <strong id="mobile-bar-qty">0</strong> món</span>
+      <span class="mobile-cart-total" id="mobile-bar-total">0đ</span>
+    </div>
+    <a href="#gio-hang" class="btn btn-primary btn-sm">Xem giỏ &amp; Đặt hàng</a>
+  </div>
+
+  <!-- Thông báo nhanh (Toast) khi thêm vào giỏ -->
+  <div id="toast-notification" class="toast-notification" role="status" aria-live="polite" hidden></div>
+
+  <!-- Hộp thoại xác nhận đặt hàng thành công -->
+  <div id="order-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-emoji" aria-hidden="true">🎉🐾☕</div>
+      <h2 id="modal-title">Đặt hàng thành công!</h2>
+      <p class="modal-thankyou">
+        Cảm ơn <strong id="confirm-customer-name">bạn</strong> đã ủng hộ <strong>Cat Coffee TP.HCM</strong>!
+        Tụi mình và các bé mèo sẽ chuẩn bị đơn hàng thật chỉn chu để giao đến bạn sớm nhất.
+      </p>
+
+      <div class="order-receipt">
+        <div class="receipt-row">
+          <span>Mã đơn hàng:</span>
+          <strong id="confirm-order-code" class="order-code-badge">CC-000000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Số điện thoại nhận:</span>
+          <strong id="confirm-customer-phone"></strong>
+        </div>
+        <div class="receipt-row">
+          <span>Địa chỉ giao:</span>
+          <strong id="confirm-customer-address"></strong>
+        </div>
+        <div class="receipt-row">
+          <span>Hình thức thanh toán:</span>
+          <strong>Thanh toán khi nhận hàng (COD)</strong>
+        </div>
+        <div class="receipt-row receipt-total">
+          <span>Tổng thanh toán khi nhận:</span>
+          <strong id="confirm-order-total">0đ</strong>
+        </div>
+      </div>
+
+      <p class="modal-practice-note">
+        ℹ️ Lưu ý: Đây là đơn hàng mô phỏng trên <strong>Website thực hành – không bán hàng thật</strong> (giỏ hàng của bạn đã được làm trống).
+      </p>
+
+      <button type="button" id="close-modal-btn" class="btn btn-primary btn-block">
+        Tiếp tục dạo xem Cat Coffee
+      </button>
+    </div>
+  </div>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

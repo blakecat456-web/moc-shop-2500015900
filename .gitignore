@@ -1,0 +1,18 @@
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Trình soạn thảo
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Thư mục triển khai & môi trường
+node_modules/
+.vercel/
+.firebase/
+firebase-debug.log
+.env
+.env.local
