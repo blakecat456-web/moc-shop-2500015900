@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Chỉ cho phép tạo tài liệu mới trong collection "donhang"; cấm đọc, sửa, xóa từ trình duyệt
+    match /donhang/{orderId} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+  }
+}

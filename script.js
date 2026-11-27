@@ -6,6 +6,44 @@ const CART_STORAGE_KEY = "cat_coffee_cart_v1";
 const SHIPPING_FEE = 25000;
 const FREESHIP_THRESHOLD = 300000;
 
+// Cấu hình Web App của dự án Firebase moc-shop-2500015900 (gói miễn phí Spark)
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAtFVX3wP4ZyreGQ-oCHFLu44fSFwqMUqQ",
+  authDomain: "moc-shop-2500015900.firebaseapp.com",
+  projectId: "moc-shop-2500015900",
+  storageBucket: "moc-shop-2500015900.firebasestorage.app",
+  messagingSenderId: "338295755367",
+  appId: "1:338295755367:web:9a6b7f298bd8183c9cfac2"
+};
+
+const FIREBASE_CDN_VERSION = "11.0.2";
+let firestoreClientPromise = null;
+
+// Khởi tạo Firebase JS SDK qua CDN chính thức và lấy kết nối Firestore
+function getFirestoreClient() {
+  if (!firestoreClientPromise) {
+    firestoreClientPromise = Promise.all([
+      import(`https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}/firebase-app.js`),
+      import(`https://www.gstatic.com/firebasejs/${FIREBASE_CDN_VERSION}/firebase-firestore.js`)
+    ])
+      .then(([firebaseApp, firebaseFirestore]) => {
+        const app = firebaseApp.initializeApp(FIREBASE_CONFIG);
+        const db = firebaseFirestore.getFirestore(app);
+        return {
+          db,
+          collection: firebaseFirestore.collection,
+          addDoc: firebaseFirestore.addDoc,
+          serverTimestamp: firebaseFirestore.serverTimestamp
+        };
+      })
+      .catch((error) => {
+        firestoreClientPromise = null;
+        throw error;
+      });
+  }
+  return firestoreClientPromise;
+}
+
 let activeCategory = "all";
 let cart = loadCartFromStorage();
 let toastTimer = null;
@@ -399,32 +437,83 @@ document.addEventListener("DOMContentLoaded", () => {
     clearCart();
   });
 
-  // Xử lý đặt hàng COD
+  // Nạp sẵn Firebase SDK ở chế độ nền để thao tác Đặt hàng phản hồi nhanh
+  getFirestoreClient().catch(() => {});
+
+  // Xử lý đặt hàng COD và ghi đơn vào Cloud Firestore (collection "donhang")
   const orderForm = document.getElementById("order-form");
-  orderForm.addEventListener("submit", (event) => {
+  const submitBtn = document.getElementById("submit-order-btn");
+  const submitBtnLabel = document.getElementById("submit-btn-label");
+
+  orderForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (!validateOrderForm()) return;
 
-    const { grandTotal } = calculateTotals();
-    const orderCode = generateOrderCode();
+    const { totalQty, subtotal, shipping, grandTotal } = calculateTotals();
     const customerName = document.getElementById("customer-name").value.trim();
     const customerPhone = document.getElementById("customer-phone").value.trim();
     const customerAddress = document.getElementById("customer-address").value.trim();
+    const customerNote = document.getElementById("customer-note").value.trim();
 
-    // Điền thông tin vào hộp thoại xác nhận đơn
-    document.getElementById("confirm-order-code").textContent = orderCode;
-    document.getElementById("confirm-customer-name").textContent = customerName;
-    document.getElementById("confirm-customer-phone").textContent = customerPhone;
-    document.getElementById("confirm-customer-address").textContent = customerAddress;
-    document.getElementById("confirm-order-total").textContent = formatVND(grandTotal);
+    const itemsDetail = cart.map((item) => {
+      const product = findProduct(item.id);
+      return {
+        id: item.id,
+        tenSanPham: product ? product.name : item.id,
+        nhom: product ? product.categoryLabel : "",
+        donGia: product ? product.price : 0,
+        soLuong: item.qty,
+        thanhTien: product ? product.price * item.qty : 0
+      };
+    });
 
-    // Xóa giỏ hàng và làm mới form đúng theo yêu cầu
-    clearCart();
-    orderForm.reset();
-    clearFormErrors();
+    submitBtn.disabled = true;
+    if (submitBtnLabel) {
+      submitBtnLabel.textContent = "⏳ Đang gửi đơn hàng...";
+    }
 
-    // Hiện hộp thoại chúc mừng & lời cảm ơn
-    document.getElementById("order-modal").hidden = false;
+    try {
+      const { db, collection, addDoc, serverTimestamp } = await getFirestoreClient();
+      const docRef = await addDoc(collection(db, "donhang"), {
+        hoTen: customerName,
+        soDienThoai: customerPhone,
+        diaChiGiaoHang: customerAddress,
+        ghiChu: customerNote,
+        phuongThucThanhToan: "COD",
+        dongYGiaoHang: true,
+        tongSoMon: totalQty,
+        danhSachMon: itemsDetail,
+        tamTinh: subtotal,
+        phiGiaoHang: shipping,
+        tongTien: grandTotal,
+        trangThai: "cho_xac_nhan",
+        thoiGianTao: serverTimestamp()
+      });
+
+      // Ghi thành công: hiển thị mã đơn từ Firestore và làm trống giỏ hàng
+      document.getElementById("confirm-order-code").textContent = docRef.id;
+      document.getElementById("confirm-customer-name").textContent = customerName;
+      document.getElementById("confirm-customer-phone").textContent = customerPhone;
+      document.getElementById("confirm-customer-address").textContent = customerAddress;
+      document.getElementById("confirm-order-total").textContent = formatVND(grandTotal);
+
+      clearCart();
+      orderForm.reset();
+      clearFormErrors();
+      document.getElementById("order-modal").hidden = false;
+    } catch (error) {
+      console.error("Lỗi khi lưu đơn hàng lên Firestore:", error);
+      const generalAlert = document.getElementById("form-general-error");
+      generalAlert.textContent =
+        "Không thể lưu đơn hàng lên hệ thống lúc này. Vui lòng kiểm tra kết nối mạng và thử đặt lại nhé!";
+      generalAlert.hidden = false;
+      generalAlert.scrollIntoView({ behavior: "smooth", block: "center" });
+    } finally {
+      submitBtn.disabled = false;
+      if (submitBtnLabel) {
+        submitBtnLabel.textContent = "Đặt hàng ngay (COD)";
+      }
+    }
   });
 
   // Đóng hộp thoại xác nhận đơn
